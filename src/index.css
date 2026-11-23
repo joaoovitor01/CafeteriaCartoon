@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+:root {
+  --paper-beige: #ede2c8;
+  --paper-beige-deep: #e2d3b1;
+  --paper-cream: #faf5e8;
+  --paper-ivory: #fffdf6;
+  --ink-black: #161310;
+  --ink-soft: #3a3128;
+  --espresso-brown: #4f311c;
+  --espresso-accent: #6b4226;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper-beige);
+  color: var(--ink-black);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper-beige);
+  color: var(--ink-black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle aged print paper texture and halftone grain */
+.vintage-paper-canvas {
+  background-color: var(--paper-beige);
+  background-image:
+    radial-gradient(rgba(22, 19, 16, 0.055) 1px, transparent 0),
+    radial-gradient(rgba(79, 49, 28, 0.035) 1px, transparent 0);
+  background-size: 24px 24px, 13px 13px;
+  background-position: 0 0, 6px 6px;
+}
+
+.vintage-halftone-panel {
+  background-color: var(--paper-cream);
+  background-image: radial-gradient(rgba(22, 19, 16, 0.065) 1px, transparent 0);
+  background-size: 10px 10px;
+}
+
+/* Hand-inked 1930s print borders and offset shadows */
+.ink-box {
+  border: 2px solid var(--ink-black);
+  box-shadow: 5px 5px 0 var(--ink-black);
+}
+
+.ink-box-sm {
+  border: 2px solid var(--ink-black);
+  box-shadow: 3px 3px 0 var(--ink-black);
+}
+
+.ink-btn-primary {
+  border: 2px solid var(--ink-black);
+  background-color: var(--ink-black);
+  color: var(--paper-ivory);
+  box-shadow: 4px 4px 0 var(--espresso-brown);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.ink-btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--espresso-brown);
+  background-color: var(--espresso-brown);
+}
+
+.ink-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--espresso-brown);
+}
+
+.ink-btn-secondary {
+  border: 2px solid var(--ink-black);
+  background-color: var(--paper-ivory);
+  color: var(--ink-black);
+  box-shadow: 4px 4px 0 var(--ink-black);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.ink-btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink-black);
+  background-color: var(--paper-beige);
+}
+
+.ink-btn-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink-black);
+}
+
+/* Classic 1930s Rubber Hose Animations (Compositor-only transform & opacity) */
+@keyframes rubberBob {
+  0%, 100% {
+    transform: translateY(0px) scaleX(1.03) scaleY(0.96) rotate(-1.5deg);
+  }
+  25% {
+    transform: translateY(-7px) scaleX(0.98) scaleY(1.03) rotate(0.5deg);
+  }
+  50% {
+    transform: translateY(-11px) scaleX(0.99) scaleY(1.02) rotate(1.5deg);
+  }
+  75% {
+    transform: translateY(-5px) scaleX(1.01) scaleY(0.99) rotate(-0.5deg);
+  }
+}
+
+@keyframes rubberWalk {
+  0%, 100% {
+    transform: translateY(0px) scaleX(1.02) scaleY(0.97) rotate(1.2deg);
+  }
+  25% {
+    transform: translateY(-7px) scaleX(0.98) scaleY(1.03) rotate(-1.8deg);
+  }
+  50% {
+    transform: translateY(0px) scaleX(1.02) scaleY(0.97) rotate(1.2deg);
+  }
+  75% {
+    transform: translateY(-5px) scaleX(0.99) scaleY(1.02) rotate(2deg);
+  }
+}
+
+@keyframes hatTip {
+  0%, 100% {
+    transform: translateY(0px) rotate(-18deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-8deg);
+  }
+}
+
+@keyframes armWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes eyeBlink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 94% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes steamFloat {
+  0% {
+    transform: translateY(5px) scale(0.94);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.04);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-17px) scale(0.96);
+    opacity: 0.15;
+  }
+}
+
+@keyframes slowSunburst {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes musicalFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-7deg) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateY(-9px) rotate(9deg) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes lampSway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(4px) scale(0.85);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-6px) scale(1.05);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-14px) scale(0.9);
+    opacity: 0.15;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-rubber-bob {
+  transform-origin: center bottom;
+  animation: rubberBob 2.1s ease-in-out infinite;
+}
+
+.animate-rubber-walk {
+  transform-origin: center bottom;
+  animation: rubberWalk 2.3s ease-in-out infinite;
+}
+
+.animate-hat-tip {
+  transform-origin: 122px 88px;
+  animation: hatTip 2.1s ease-in-out infinite;
+}
+
+.animate-arm-wave {
+  transform-origin: 112px 164px;
+  animation: armWave 1.9s ease-in-out infinite;
+}
+
+.animate-eye-blink {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: eyeBlink 4.6s ease-in-out infinite;
+}
+
+.animate-steam-float {
+  animation: steamFloat 2.4s ease-in-out infinite;
+}
+
+.animate-sunburst {
+  animation: slowSunburst 32s linear infinite;
+}
+
+.animate-musical {
+  animation: musicalFloat 2s ease-in-out infinite;
+}
+
+.animate-lamp-sway {
+  transform-origin: top center;
+  transform-box: fill-box;
+  animation: lampSway 3.4s ease-in-out infinite;
+}
+
+.animate-bubble-rise {
+  animation: bubbleRise 2.2s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Vintage print treatment for attached monochrome characters */
+.rubber-mascot-print {
+  mix-blend-mode: multiply;
+  filter: sepia(0.22) contrast(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rubber-bob,
+  .animate-rubber-walk,
+  .animate-hat-tip,
+  .animate-arm-wave,
+  .animate-eye-blink,
+  .animate-steam-float,
+  .animate-sunburst,
+  .animate-musical,
+  .animate-lamp-sway,
+  .animate-bubble-rise,
+  .animate-marquee {
+    animation: none !important;
+  }
+}

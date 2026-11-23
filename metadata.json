@@ -1,0 +1,6 @@
+{
+  "name": "Aura & Grão — Cafeteria & Bistrô Gourmet",
+  "description": "Landing page da cafeteria gourmet Aura & Grão em estética vintage rubber hose cartoon dos anos 1930, com cardápio de cafés especiais, ambientes, diferenciais e reservas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

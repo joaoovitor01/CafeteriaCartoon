@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <!-- Subtle vintage ground shadow -->
+  <ellipse cx="178" cy="322" rx="88" ry="15" fill="#161310" opacity="0.22" />
+
+  <!-- Floating vintage coffee beans & musical note -->
+  <g stroke="#161310" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="64" cy="116" rx="11" ry="15" transform="rotate(-24 64 116)" fill="#4F311C" />
+    <path d="M59 104 C56 113, 68 120, 68 128" stroke="#FAF5E8" stroke-width="2.2" />
+
+    <ellipse cx="298" cy="108" rx="10" ry="14" transform="rotate(22 298 108)" fill="#4F311C" />
+    <path d="M294 96 C298 105, 294 113, 301 120" stroke="#FAF5E8" stroke-width="2.2" />
+
+    <!-- Retro sparkles -->
+    <path d="M72 68 L76 78 L86 82 L76 86 L72 96 L68 86 L58 82 L68 78 Z" fill="#EDE2C8" stroke-width="2.4" />
+    <path d="M292 214 L295 221 L302 224 L295 227 L292 234 L289 227 L282 224 L289 221 Z" fill="#EDE2C8" stroke-width="2.2" />
+  </g>
+
+  <!-- Rubber-hose legs in mid-stride -->
+  <g stroke="#161310" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Back/left leg -->
+    <path d="M150 232 C136 262, 126 286, 134 304" stroke-width="16" />
+    <!-- Front/right leg -->
+    <path d="M210 232 C226 260, 232 284, 226 306" stroke-width="16" />
+
+    <!-- Left vintage cartoon boot (stepping forward) -->
+    <path
+      d="M98 302 C98 286, 126 280, 146 288 C156 292, 160 304, 154 314 C146 320, 108 320, 98 312 Z"
+      fill="#4F311C"
+      stroke-width="4.5"
+    />
+    <path d="M104 312 Q128 317 152 311" stroke="#161310" stroke-width="4" />
+    <path d="M108 295 Q120 289 134 292" stroke="#FAF5E8" stroke-width="3" opacity="0.55" />
+
+    <!-- Right vintage cartoon boot -->
+    <path
+      d="M210 296 C216 284, 246 284, 266 296 C276 302, 276 314, 266 318 C252 322, 214 320, 206 310 Z"
+      fill="#161310"
+      stroke-width="4.5"
+    />
+    <path d="M236 294 Q252 296 262 303" stroke="#FAF5E8" stroke-width="2.8" opacity="0.45" />
+  </g>
+
+  <!-- Left rubber-hose arm raised tipping saucer hat -->
+  <g stroke="#161310" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M116 174 C82 172, 68 144, 78 116" stroke-width="15" />
+    <!-- White cartoon glove -->
+    <path
+      d="M66 108 C58 100, 62 86, 72 86 C76 80, 86 80, 90 88 C98 88, 104 98, 96 108 L86 118 L70 116 Z"
+      fill="#FFFDF6"
+      stroke-width="4"
+    />
+    <line x1="76" y1="98" x2="78" y2="108" stroke-width="2.6" />
+    <line x1="84" y1="98" x2="84" y2="108" stroke-width="2.6" />
+  </g>
+
+  <!-- Right rubber-hose arm holding steaming mini espresso bean / on hip -->
+  <g stroke="#161310" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M244 176 C278 178, 290 202, 274 222" stroke-width="15" />
+    <!-- White cartoon glove -->
+    <path
+      d="M254 214 C252 204, 266 200, 274 206 C284 204, 292 212, 286 222 C292 228, 286 238, 274 236 C264 238, 252 230, 254 214 Z"
+      fill="#FFFDF6"
+      stroke-width="4"
+    />
+    <line x1="268" y1="216" x2="274" y2="224" stroke-width="2.6" />
+    <line x1="276" y1="214" x2="281" y2="222" stroke-width="2.6" />
+  </g>
+
+  <!-- Cup Handle -->
+  <path
+    d="M238 142 C272 140, 276 196, 234 198"
+    stroke="#161310"
+    stroke-width="14"
+    stroke-linecap="round"
+  />
+  <path
+    d="M238 142 C272 140, 276 196, 234 198"
+    stroke="#EDE2C8"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+
+  <!-- Main Porcelain Espresso Cup Body -->
+  <path
+    d="M108 118 L252 118 L236 226 C232 244, 128 244, 124 226 Z"
+    fill="#FFFDF6"
+    stroke="#161310"
+    stroke-width="5.5"
+    stroke-linejoin="round"
+  />
+  <!-- Aged-beige halftone shadow side on cup -->
+  <path
+    d="M214 121 L248 121 L233 224 C230 234, 208 238, 194 238 C210 220, 214 168, 214 121 Z"
+    fill="#EDE2C8"
+  />
+  <!-- Re-stroke cup outline crisp over shading -->
+  <path
+    d="M108 118 L252 118 L236 226 C232 244, 128 244, 124 226 Z"
+    stroke="#161310"
+    stroke-width="5.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Rich Espresso Surface inside Cup -->
+  <ellipse cx="180" cy="118" rx="72" ry="15" fill="#4F311C" stroke="#161310" stroke-width="5" />
+  <!-- Crema highlight swirl -->
+  <path d="M138 118 Q178 111 218 118" stroke="#EDE2C8" stroke-width="3.5" stroke-linecap="round" opacity="0.8" />
+
+  <!-- Tipped Dapper Saucer Hat floating slightly above left rim -->
+  <g transform="rotate(-18 122 86)">
+    <ellipse cx="122" cy="88" rx="44" ry="10" fill="#EDE2C8" stroke="#161310" stroke-width="4.2" />
+    <path d="M98 86 C100 66, 144 66, 146 86 Z" fill="#161310" />
+    <path d="M102 84 H142" stroke="#FAF5E8" stroke-width="2.5" />
+  </g>
+
+  <!-- Curly Ink Steam Swirls -->
+  <path d="M174 96 C164 78, 188 62, 174 42 C166 32, 178 20, 188 26" stroke="#161310" stroke-width="4" stroke-linecap="round" />
+  <path d="M210 98 C202 82, 222 68, 212 50" stroke="#4F311C" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Classic 1930s Pie-Cut Cartoon Face -->
+  <!-- Left pie eye -->
+  <ellipse cx="158" cy="166" rx="12" ry="18" fill="#161310" />
+  <path d="M158 166 L170 156 L170 176 Z" fill="#FFFDF6" />
+  <!-- Right pie eye -->
+  <ellipse cx="202" cy="166" rx="12" ry="18" fill="#161310" />
+  <path d="M202 166 L214 156 L214 176 Z" fill="#FFFDF6" />
+
+  <!-- Playful eyebrows -->
+  <path d="M144 142 Q158 134 170 142" stroke="#161310" stroke-width="3.6" stroke-linecap="round" />
+  <path d="M190 142 Q202 134 216 142" stroke="#161310" stroke-width="3.6" stroke-linecap="round" />
+
+  <!-- Cute button nose & wide joyful smile -->
+  <ellipse cx="180" cy="184" rx="6" ry="4" fill="#4F311C" stroke="#161310" stroke-width="2.4" />
+  <path d="M150 198 Q180 222 210 198" stroke="#161310" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M146 195 Q150 202 155 198" stroke="#161310" stroke-width="3" stroke-linecap="round" />
+  <path d="M205 198 Q210 202 214 195" stroke="#161310" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Vintage halftone cheek dots -->
+  <circle cx="138" cy="190" r="2.2" fill="#4F311C" />
+  <circle cx="144" cy="195" r="2" fill="#4F311C" />
+  <circle cx="222" cy="190" r="2.2" fill="#4F311C" />
+  <circle cx="216" cy="195" r="2" fill="#4F311C" />
+</svg>
