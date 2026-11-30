@@ -5,7 +5,6 @@ import {
   Calendar,
   MapPin,
   Clock,
-  ShoppingBag,
   Star,
   Check,
   Coffee,
@@ -40,8 +39,6 @@ import { AnimatedSectionTitle } from './components/AnimatedSectionTitle';
 import {
   CheckTableModal,
   ItemDetailModal,
-  OrderItem,
-  OrderTrayModal,
 } from './components/Modals';
 
 const FEATURED_IDS = new Set([
@@ -63,12 +60,10 @@ export default function App() {
   const [activeAmbienteId, setActiveAmbienteId] = useState<Ambiente['id']>('salao');
   const [selectedMicrolotId, setSelectedMicrolotId] = useState(COFFEE_MICROLOTS[0].id);
 
-  // Modals & Interactive Order Tray
+  // Modals
   const [checkTableOpen, setCheckTableOpen] = useState(false);
   const [checkTableZone, setCheckTableZone] = useState<Ambiente['id']>('salao');
   const [detailItem, setDetailItem] = useState<MenuItem | null>(null);
-  const [trayOpen, setTrayOpen] = useState(false);
-  const [trayItems, setTrayItems] = useState<OrderItem[]>([]);
 
   // Newsletter state
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -93,33 +88,6 @@ export default function App() {
   const activeAmbiente = AMBIENTES.find((a) => a.id === activeAmbienteId) || AMBIENTES[0];
   const selectedMicrolot =
     COFFEE_MICROLOTS.find((m) => m.id === selectedMicrolotId) || COFFEE_MICROLOTS[0];
-
-  const handleAddToTray = (item: MenuItem, quantity: number, option?: string) => {
-    const key = `${item.id}::${option || 'default'}`;
-    setTrayItems((prev) => {
-      const existing = prev.find((p) => p.key === key);
-      if (existing) {
-        return prev.map((p) => (p.key === key ? { ...p, quantity: p.quantity + quantity } : p));
-      }
-      return [...prev, { key, item, quantity, selectedOption: option }];
-    });
-  };
-
-  const handleUpdateTrayQty = (key: string, delta: number) => {
-    setTrayItems((prev) =>
-      prev
-        .map((entry) =>
-          entry.key === key ? { ...entry, quantity: entry.quantity + delta } : entry
-        )
-        .filter((entry) => entry.quantity > 0)
-    );
-  };
-
-  const handleRemoveTrayItem = (key: string) => {
-    setTrayItems((prev) => prev.filter((entry) => entry.key !== key));
-  };
-
-  const totalTrayCount = trayItems.reduce((acc, i) => acc + i.quantity, 0);
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -413,20 +381,9 @@ export default function App() {
                   title="Extrações especiais, bruschettas e pratos da casa."
                 />
                 <p className="text-sm text-[#3A3128]">
-                  Clique em qualquer item para consultar origem, notas sensoriais e personalizar seu pedido.
+                  Clique em qualquer item para consultar origem, notas sensoriais e valores.
                 </p>
               </div>
-
-              {totalTrayCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setTrayOpen(true)}
-                  className="ink-btn-primary px-5 py-3 text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span className="font-mono-tabular">Comanda ({totalTrayCount})</span>
-                </button>
-              )}
             </div>
 
             {/* Category Filter Bar */}
@@ -518,22 +475,13 @@ export default function App() {
                       R$ {item.price.toFixed(2).replace('.', ',')}
                     </span>
 
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setDetailItem(item)}
-                        className="text-xs font-bold underline underline-offset-4 hover:text-[#4F311C] cursor-pointer whitespace-nowrap"
-                      >
-                        Detalhes
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleAddToTray(item, 1)}
-                        className="px-2.5 py-1.5 text-xs font-bold border-2 border-[#161310] bg-[#EDE2C8] hover:bg-[#161310] hover:text-[#FFFDF6] transition-colors cursor-pointer whitespace-nowrap"
-                      >
-                        + Pedir
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setDetailItem(item)}
+                      className="px-3 py-1.5 text-xs font-bold border-2 border-[#161310] bg-[#EDE2C8] hover:bg-[#161310] hover:text-[#FFFDF6] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      Ver Detalhes
+                    </button>
                   </div>
                 </motion.article>
               ))}
@@ -979,17 +927,7 @@ export default function App() {
       <ItemDetailModal
         item={detailItem}
         onClose={() => setDetailItem(null)}
-        onAddToTray={handleAddToTray}
         onCheckTableForItem={() => openCheckTable('salao')}
-      />
-
-      <OrderTrayModal
-        isOpen={trayOpen}
-        items={trayItems}
-        onClose={() => setTrayOpen(false)}
-        onUpdateQty={handleUpdateTrayQty}
-        onRemove={handleRemoveTrayItem}
-        onClear={() => setTrayItems([])}
       />
     </div>
     </MotionConfig>

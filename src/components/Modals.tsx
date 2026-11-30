@@ -5,10 +5,6 @@ import {
   Calendar,
   Clock,
   Users,
-  Minus,
-  Plus,
-  ShoppingBag,
-  Trash2,
   MapPin,
   MessageCircle,
   ExternalLink,
@@ -350,39 +346,25 @@ export const CheckTableModal: React.FC<CheckTableModalProps> = ({
   );
 };
 
-export interface OrderItem {
-  key: string;
-  item: MenuItem;
-  quantity: number;
-  selectedOption?: string;
-}
-
 interface ItemDetailModalProps {
   item: MenuItem | null;
   onClose: () => void;
-  onAddToTray: (item: MenuItem, quantity: number, option?: string) => void;
   onCheckTableForItem: () => void;
 }
 
 export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
   item,
   onClose,
-  onAddToTray,
   onCheckTableForItem,
 }) => {
-  const [quantity, setQuantity] = useState(1);
-  const [selectedOption, setSelectedOption] = useState<string>('');
-
   useEffect(() => {
     if (!item) return;
-    setQuantity(1);
-    const defaultOpt =
-      item.customizableOptions?.milk?.[0] ||
-      item.customizableOptions?.temperature?.[0] ||
-      item.customizableOptions?.sweetness?.[0] ||
-      '';
-    setSelectedOption(defaultOpt);
-  }, [item]);
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [item, onClose]);
 
   if (!item) return null;
 
@@ -392,10 +374,10 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
     item.customizableOptions?.sweetness;
 
   const optionHeading = item.customizableOptions?.milk
-    ? 'Escolha o Leite'
+    ? 'Opções de Leite Disponíveis'
     : item.customizableOptions?.temperature
-      ? 'Ponto / Temperatura'
-      : 'Adoçamento';
+      ? 'Opções de Ponto / Temperatura'
+      : 'Opções de Adoçamento';
 
   return (
     <div
@@ -459,238 +441,35 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
           )}
 
           {optionList && optionList.length > 0 && (
-            <div className="space-y-2">
-              <span className="block text-xs font-bold uppercase tracking-wider text-[#3A3128]">
+            <div className="space-y-1.5 text-xs text-[#3A3128]">
+              <span className="block font-bold uppercase tracking-wider text-[#161310]">
                 {optionHeading}
               </span>
-              <div className="flex flex-wrap gap-2">
-                {optionList.map((opt) => {
-                  const active = selectedOption === opt;
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => setSelectedOption(opt)}
-                      className={`px-3 py-1.5 text-xs font-semibold border-2 border-[#161310] cursor-pointer transition-colors ${
-                        active
-                          ? 'bg-[#161310] text-[#FFFDF6]'
-                          : 'bg-[#FFFDF6] text-[#161310] hover:bg-[#EDE2C8]'
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  );
-                })}
-              </div>
+              <p className="leading-relaxed">{optionList.join(' · ')}</p>
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <div className="flex items-center border-2 border-[#161310] bg-[#FFFDF6]">
-              <button
-                type="button"
-                aria-label="Diminuir quantidade"
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="p-2.5 hover:bg-[#EDE2C8] cursor-pointer"
-              >
-                <Minus className="w-4 h-4" />
-              </button>
-              <span className="px-4 font-mono-tabular font-bold text-sm">{quantity}</span>
-              <button
-                type="button"
-                aria-label="Aumentar quantidade"
-                onClick={() => setQuantity((q) => q + 1)}
-                className="p-2.5 hover:bg-[#EDE2C8] cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onCheckTableForItem();
-                }}
-                className="ink-btn-secondary px-4 py-2.5 text-xs sm:text-sm font-bold cursor-pointer"
-              >
-                Conferir Mesa
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onAddToTray(item, quantity, selectedOption || undefined);
-                  onClose();
-                }}
-                className="ink-btn-primary px-5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer"
-              >
-                Adicionar (R$ {(item.price * quantity).toFixed(2).replace('.', ',')})
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-interface OrderTrayModalProps {
-  isOpen: boolean;
-  items: OrderItem[];
-  onClose: () => void;
-  onUpdateQty: (key: string, delta: number) => void;
-  onRemove: (key: string) => void;
-  onClear: () => void;
-}
-
-export const OrderTrayModal: React.FC<OrderTrayModalProps> = ({
-  isOpen,
-  items,
-  onClose,
-  onUpdateQty,
-  onRemove,
-  onClear,
-}) => {
-  const [customerName, setCustomerName] = useState('');
-  const [orderSent, setOrderSent] = useState(false);
-
-  if (!isOpen) return null;
-
-  const total = items.reduce((acc, entry) => acc + entry.item.price * entry.quantity, 0);
-
-  const handleCheckout = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!customerName.trim()) return;
-    setOrderSent(true);
-    onClear();
-  };
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#161310]/65 backdrop-blur-[2px]"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Sua comanda de degustação"
-    >
-      <div className="w-full max-w-md bg-[#FAF5E8] border-l-2 border-[#161310] h-full flex flex-col justify-between p-6 overflow-y-auto">
-        <div className="space-y-4">
-          <div className="flex items-center justify-between border-b-2 border-[#161310] pb-3">
-            <div className="flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5" />
-              <h3 className="font-display text-xl font-extrabold">Comanda da Casa</h3>
-            </div>
+          <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t-2 border-[#161310]/15">
+            <button
+              type="button"
+              onClick={onClose}
+              className="ink-btn-secondary px-5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer"
+            >
+              Fechar
+            </button>
             <button
               type="button"
               onClick={() => {
-                setOrderSent(false);
                 onClose();
+                onCheckTableForItem();
               }}
-              aria-label="Fechar comanda"
-              className="w-9 h-9 flex items-center justify-center border-2 border-[#161310] bg-[#FFFDF6] hover:bg-[#EDE2C8] cursor-pointer"
+              className="ink-btn-primary px-5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center gap-2"
             >
-              <X className="w-4 h-4" />
+              <Calendar className="w-4 h-4" />
+              <span>Conferir Mesa</span>
             </button>
           </div>
-
-          {orderSent ? (
-            <div className="border-2 border-[#161310] bg-[#FFFDF6] p-5 space-y-3 text-center">
-              <div className="w-10 h-10 mx-auto flex items-center justify-center border-2 border-[#161310] bg-[#EDE2C8]">
-                <Check className="w-5 h-5" />
-              </div>
-              <h4 className="font-display text-lg font-bold">Pedido Enviado ao Balcão!</h4>
-              <p className="text-xs text-[#3A3128]">
-                Obrigado, {customerName}. Seus itens já estão registrados para preparo na chegada ou retirada.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setOrderSent(false);
-                  onClose();
-                }}
-                className="ink-btn-primary px-5 py-2 text-xs font-bold cursor-pointer"
-              >
-                Fechar
-              </button>
-            </div>
-          ) : items.length === 0 ? (
-            <p className="text-sm text-[#3A3128] py-8 text-center">
-              Nenhum item selecionado ainda. Escolha cafés, bruschettas ou sobremesas no cardápio.
-            </p>
-          ) : (
-            <div className="space-y-3">
-              {items.map((entry) => (
-                <div
-                  key={entry.key}
-                  className="border-2 border-[#161310] bg-[#FFFDF6] p-3 flex items-start justify-between gap-3"
-                >
-                  <div className="space-y-1 min-w-0">
-                    <div className="font-display font-bold text-sm leading-snug">
-                      {entry.item.name}
-                    </div>
-                    {entry.selectedOption && (
-                      <div className="text-xs text-[#4F311C]">{entry.selectedOption}</div>
-                    )}
-                    <div className="font-mono-tabular text-xs font-bold">
-                      R$ {(entry.item.price * entry.quantity).toFixed(2).replace('.', ',')}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      aria-label="Remover um"
-                      onClick={() => onUpdateQty(entry.key, -1)}
-                      className="w-7 h-7 border border-[#161310] flex items-center justify-center hover:bg-[#EDE2C8] cursor-pointer"
-                    >
-                      <Minus className="w-3.5 h-3.5" />
-                    </button>
-                    <span className="font-mono-tabular text-xs font-bold w-5 text-center">
-                      {entry.quantity}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label="Adicionar um"
-                      onClick={() => onUpdateQty(entry.key, 1)}
-                      className="w-7 h-7 border border-[#161310] flex items-center justify-center hover:bg-[#EDE2C8] cursor-pointer"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Excluir item"
-                      onClick={() => onRemove(entry.key)}
-                      className="w-7 h-7 border border-[#161310] flex items-center justify-center hover:bg-[#EDE2C8] cursor-pointer ml-1"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
-
-        {items.length > 0 && !orderSent && (
-          <form onSubmit={handleCheckout} className="border-t-2 border-[#161310] pt-4 space-y-3">
-            <div className="flex items-center justify-between text-base font-bold">
-              <span>Total Estimado</span>
-              <span className="font-mono-tabular text-lg">
-                R$ {total.toFixed(2).replace('.', ',')}
-              </span>
-            </div>
-            <input
-              type="text"
-              required
-              placeholder="Seu nome para identificar a comanda"
-              value={customerName}
-              onChange={(e) => setCustomerName(e.target.value)}
-              className="w-full px-3 py-2.5 bg-[#FFFDF6] border-2 border-[#161310] text-sm focus:outline-none"
-            />
-            <button type="submit" className="w-full ink-btn-primary py-3 text-sm font-bold cursor-pointer">
-              Confirmar Pedido na Comanda
-            </button>
-          </form>
-        )}
       </div>
     </div>
   );
