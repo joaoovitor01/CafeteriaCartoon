@@ -128,14 +128,28 @@ export default function App() {
               </motion.div>
 
               <motion.h1
-                initial={{ y: 14, scaleY: 0.92, scaleX: 1.03 }}
-                animate={{ y: 0, scaleY: 1, scaleX: 1 }}
-                transition={{ type: 'spring', stiffness: 310, damping: 16 }}
+                initial={{ opacity: 0, y: 22, scaleY: 0.84, scaleX: 1.05 }}
+                animate={{ opacity: 1, y: 0, scaleY: 1, scaleX: 1 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+                whileHover={{ scale: 1.015, rotate: -0.35 }}
                 style={{ fontSize: 'clamp(2.35rem, 4.4vw, 3.85rem)', transformOrigin: 'left bottom' }}
                 className="font-display font-black tracking-tight text-[#161310] leading-[1.06] text-balance max-w-2xl"
               >
                 Onde o café especial encontra a{' '}
-                <span className="relative inline-block italic">
+                <motion.span
+                  className="relative inline-block italic"
+                  animate={{
+                    rotate: [0, -1.2, 1, -0.6, 0],
+                    y: [0, -2, 0, -1, 0],
+                  }}
+                  transition={{
+                    duration: 3.8,
+                    repeat: Infinity,
+                    repeatDelay: 1.4,
+                    ease: 'easeInOut',
+                  }}
+                  whileHover={{ scale: 1.04, rotate: -1.5 }}
+                >
                   <span>alta gastronomia</span>
                   <motion.span
                     initial={{ scaleX: 0 }}
@@ -145,14 +159,20 @@ export default function App() {
                     className="block h-1.5 bg-[#4F311C] -mt-1"
                     aria-hidden="true"
                   />
-                </span>
+                </motion.span>
                 .
               </motion.h1>
 
-              <p className="text-base sm:text-lg text-[#3A3128] leading-relaxed max-w-xl">
+              <motion.p
+                initial={{ opacity: 0, y: 16, scaleY: 0.94 }}
+                animate={{ opacity: 1, y: 0, scaleY: 1 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.16 }}
+                whileHover={{ x: 4 }}
+                className="text-base sm:text-lg text-[#3A3128] leading-relaxed max-w-xl"
+              >
                 Microlotes raros avaliados acima de 88 pontos SCA, bruschettas em pão levain tostado na
                 lenha e cortes nobres na brasa, servidos em uma casa de alma clássica e traço artesanal.
-              </p>
+              </motion.p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
@@ -174,26 +194,62 @@ export default function App() {
               </div>
 
               {/* Crisp Proof Strip */}
-              <div className="pt-6 border-t-2 border-[#161310]/20 grid grid-cols-3 gap-4 max-w-lg">
-                <div>
-                  <span className="block font-display text-2xl font-extrabold font-mono-tabular">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 22, delay: 0.24 }}
+                className="pt-6 border-t-2 border-[#161310]/20 grid grid-cols-3 gap-4 max-w-lg"
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 12, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.28 }}
+                  whileHover={{ y: -4, scale: 1.05, rotate: -1 }}
+                  className="cursor-default"
+                >
+                  <motion.span
+                    animate={{ y: [0, -2, 0] }}
+                    transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                    className="block font-display text-2xl font-extrabold font-mono-tabular"
+                  >
                     88+ pts
-                  </span>
+                  </motion.span>
                   <span className="text-xs text-[#4F311C] font-medium">Classificação SCA</span>
-                </div>
-                <div>
-                  <span className="block font-display text-2xl font-extrabold font-mono-tabular">
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 12, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.36 }}
+                  whileHover={{ y: -4, scale: 1.05, rotate: 1 }}
+                  className="cursor-default"
+                >
+                  <motion.span
+                    animate={{ y: [0, -2, 0] }}
+                    transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: 0.45 }}
+                    className="block font-display text-2xl font-extrabold font-mono-tabular"
+                  >
                     100%
-                  </span>
+                  </motion.span>
                   <span className="text-xs text-[#4F311C] font-medium">Origem Rastreável</span>
-                </div>
-                <div>
-                  <span className="block font-display text-2xl font-extrabold font-mono-tabular">
-                    4,9 ★
-                  </span>
-                  <span className="text-xs text-[#4F311C] font-medium">+1.200 Avaliações</span>
-                </div>
-              </div>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 12, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.44 }}
+                  whileHover={{ y: -4, scale: 1.05, rotate: -1 }}
+                  className="cursor-default"
+                >
+                  <motion.span
+                    animate={{ y: [0, -2, 0] }}
+                    transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: 0.9 }}
+                    className="inline-flex items-center gap-1 font-display text-2xl font-extrabold font-mono-tabular"
+                  >
+                    <span>4,9</span>
+                    <span className="inline-block animate-musical text-[#4F311C]">★</span>
+                  </motion.span>
+                  <span className="block text-xs text-[#4F311C] font-medium">+1.200 Avaliações</span>
+                </motion.div>
+              </motion.div>
             </div>
 
             {/* Right Illustrated Rubber-Hose Poster Frame */}

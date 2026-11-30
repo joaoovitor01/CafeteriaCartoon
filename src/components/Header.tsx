@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { BrandBeanMark } from './RubberHoseArt';
 
 interface HeaderProps {
@@ -31,19 +32,37 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCheckTable }) => {
           </span>
         </a>
 
-        {/* Zone 2: 5 concise single-line text links */}
+        {/* Zone 2: 5 concise single-line text links with playful rubber-hose animation */}
         <nav
           aria-label="Navegação principal"
           className="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#3A3128]"
         >
-          {NAV_LINKS.map((link) => (
-            <a
+          {NAV_LINKS.map((link, idx) => (
+            <motion.a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#161310] hover:text-[#161310] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#161310]"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                type: 'spring',
+                stiffness: 360,
+                damping: 20,
+                delay: idx * 0.05,
+              }}
+              whileHover={{
+                y: -2,
+                scale: 1.05,
+                rotate: idx % 2 === 0 ? -1.5 : 1.5,
+              }}
+              whileTap={{ scale: 0.95, y: 1 }}
+              className="group relative whitespace-nowrap shrink-0 py-1 text-[#3A3128] hover:text-[#161310] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#161310]"
             >
-              {link.label}
-            </a>
+              <span>{link.label}</span>
+              <span
+                className="pointer-events-none absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#161310] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200"
+                aria-hidden="true"
+              />
+            </motion.a>
           ))}
         </nav>
 
